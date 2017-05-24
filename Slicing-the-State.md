@@ -1,11 +1,11 @@
 Motivation
 ----
 
-A powerful feature of reactive-state is the ability to create store _slices_ that point to a smaller part of the global state. A slice is itself of type `Store` (the same type as the global store) and exposes the exact same interface as the global (root) Store.
+A powerful feature of Reactive-State is the ability to create store _slices_ that point to a smaller part of the global state. A slice is itself of type `Store` (the same type as the global store but using a different generic type argument) and exposes the exact same interface as the global (root) Store.
 
-Slices are used to divide your usually larger global state into smaller pieces that can then be used by individual and independent modules. They also help simplify your reducer logic, as immutable operations on any updated property (which requires updating all levels of nested properties up to the root state, see http://redux.js.org/docs/recipes/reducers/ImmutableUpdatePatterns.html#updating-nested-objects for details!) are hard to grasp and often a source of mistakes for beginners.
+Slices are used to divide your usually larger root state into smaller pieces that can then be used by individual and independent code parts or modules. They also help simplify your reducer logic, as immutable operations on any updated property (which requires updating all levels of nested properties up to the root state, see [the Redux docs](http://redux.js.org/docs/recipes/reducers/ImmutableUpdatePatterns.html#updating-nested-objects) for details!) are hard to grasp and often a source of mistakes for beginners.
 
-If you know Redux, you will probably have heard or reducer composition. In Reactive-State the slices replace the need for reducer composition.
+If you know Redux, you will probably have heard or reducer composition using the `createReducer` function. In Reactive-State the slices replace the need for reducer composition.
 
 ### Traditional approach without slices
 
@@ -19,7 +19,7 @@ interface AppState {
 // create an initial state to start with
 const initialState: AppState = {
     counter: 0
-}
+};
 
 // create the global (root) store
 const appStore = Store.create(initialState);
@@ -28,7 +28,7 @@ const appStore = Store.create(initialState);
 const incrementAction = new Action<number>();
 
 // define our reducer - note how we return a new object instance instead of modifying the existing
-// state instance (thats an immutable operation)
+// state instance (that is an immutable operation)
 const incrementReducer: Reducer<AppState, number> = (state, payload) => {
     const newState = { ...state, counter: counter.state + payload };
     return newState;
@@ -38,6 +38,7 @@ appStore.addReducer(incrementAction, incrementReducer);
 
 appStore.select(state => state).subscribe(state => console.log(state));
 
+// dispatch actions
 incrementAction.next(1);
 incrementAction.next(2);
 ```
@@ -58,7 +59,7 @@ counterStore.addReducer(incrementAction, incrementReducer);
 
 Besides the changes to the reducer and the creation of the counterStore, the above code can stay intact and produces the exact same results.
 
-Note: While in the sliced example, the `"counter"` string pass as argument to `.createSlice()` might look like a magic string constant to you, it is actually not: The argument is of type `keyof AppState` and the TypeScript compiler will complain if you enter any string in there that is not a valid property name of `AppState`. This makes it totally safe for refactorings!
+Note: While in the sliced example, the `"counter"` string passed as argument to `.createSlice()` might look like a magic string constant to you, it is actually not: The argument is of type `keyof AppState` and the TypeScript compiler will complain if you enter any string in there that is not a valid property name of `AppState`. This makes it totally safe for refactorings!
 
 Slices of Slices
 ---
@@ -82,7 +83,7 @@ const counterStore: Store<number> = appStore.createSlice("slice1").createSlice("
 Destroying a slice
 ----
 
-The `createSlice()` function does accept a second optional argument which specifies an initial state object set slice is initialized with, and an optional third argument that reflect a state/value that should be set to the slice property when the slice store is destroyed using the `.destroy()` function.
+The `createSlice()` function does accept a second optional argument which specifies an initial state object to initialise the slice with, and an optional third argument that reflects a state/value that should be set to the slice property when the slice store is destroyed using the `.destroy()` function:
 
 ```typescript
 interface AppState {
@@ -92,28 +93,28 @@ interface AppState {
 
 // if we pass no argument to Store.create(), the empty object {} is used as initial state!
 const appStore: Store<AppState> = Store.create();
-appStore.subscribe(state => console.log(state.counter)); // output: undefined
+appStore.select(state => state).subscribe(state => console.log(state.counter)); // output: undefined
 
-// initialice the counter property on the root state with 0 and set it to null after destroying the slice
+// initialise the counter property on the root state with 0 and set it to null after destroying the slice
 let counterStore: Store<number> = appStore.createSlice("counter", 0, null); // output: 0
-counterStore.destroy(); // ouput: null
+counterStore.destroy(); // output: null
 
 // If we want to remove the key "counter" completely from the state object, you can specifiy a
 // string constant "undefined" (= typeof undefined) as third argument:
 
 counterStore: Store<number> = appStore.createSlice("counter", 0, "undefined"); // output: 0
-counterStore.destroy(); // ouput: undefined
+counterStore.destroy(); // output: undefined
 ```
 
-Using this pattern is very usefull if you want to delegate initialState creation to a module that exclusively operates on a slice of the state, and to clear the slice of the state after the module is unloaded. That way the state will look like it has never been touched after unloading the module!
+This pattern is very useful if you want to delegate initial state creation to a module that exclusively operates on a slice of the state, and to clear the slice of the state after the module is unloaded. That way the state will look like it has never been touched after unloading the module!
 
 More on the `.destroy()` function: When calling `.destroy()` on the state the following things happen:
 
-  * The root of the slice (in our example the counter property on the root state) is reset to the third argument (=cleanup state) given in the `.createSlice()` function when creating the slice store. If no argument is given as cleanup state, the state is left as it is.
-  * Any reducers added to this _slice_ instance (not the root store and not added to other slice store instances pointing to the same slice!) will be unsubscribed (will not react to the registered actions anymore)
-  * All the Observables obtained through that slices `.select()` function will complete, that means: All subscriptions to those observables will unsubscribe
+  * The root of the slice (in our example the counter property on the root state) is reset to the third argument (=cleanup state) given in the `.createSlice()` function when creating the slice store. If no argument is given as cleanup state, the state is left as it is at the time of destruction.
+  * Any reducers added to this _slice_ instance (not to the root store and not to other slice store instances pointing to the same slice) will be unsubscribed (will not react to the registered actions anymore)
+  * All the Observables obtained through that slices `.select()` function will complete, which results in all subscriptions to those observables being unsubscribed.
 
-  It is thus advised you always use `.destroy()` when you are done with the slice, as this performs all proper cleanups.
+It is thus always advised you use `.destroy()` when you are done with the slice, as this performs all proper cleanups. If you don't call `.destroy()` you must track subscriptions create with the `.subscribe()` function yourself and unsubscribe them properly in order to avoid memory leaks (this is something common with RxJS).
 
 - - - -
 
