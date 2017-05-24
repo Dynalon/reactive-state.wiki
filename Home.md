@@ -9,4 +9,4 @@ The documentation is subject to expand, here are the pages that already exist:
 Missing topics:
 
 * Basic tutorial (see the example.ts and the unit test included in the sourcecode in the meantime)
-* Async operations / managing side effects
+
