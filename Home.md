@@ -2,7 +2,7 @@ Welcome to the Reactive-State wiki!
 
 The documentation is subject to expand, here are the pages that already exist:
 
-* [Glossary](Glossary.md) - Good starting point if you already know Redux or need a reference of the terms used in the wiki
+* [Glossary](Glossary) - Good starting point if you already know Redux or need a reference of the terms used in the wiki
 * [Slicing the State](Slicing_the_State.md) - Description on slices which are the coolest feature of Reactive State
 
 Missing topics:
