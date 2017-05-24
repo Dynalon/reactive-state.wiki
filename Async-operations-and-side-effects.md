@@ -26,7 +26,8 @@ const getIpAddressEffect = getIpAddress
     .switchMap(response => response.json())
     .map(dto => dto.ip);
 
-const ipAddressReducer: Reducer<AppState, string> = (state, ip) => ({ ...state, myIpAddress: ip });
+const ipAddressReducer: Reducer<AppState, string> =
+    (state, ip) => ({ ...state, myIpAddress: ip });
 
 store.addReducer(getIpAddressEffect, ipAddressReducer);
 
