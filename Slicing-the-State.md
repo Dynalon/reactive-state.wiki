@@ -44,7 +44,7 @@ incrementAction.next(2);
 
 ### Using slices
 
-The above example can be modified to obtain a slice (a _sub-store_) `counterStore` from the root state, and we can defined the reducer differently:
+The above example can be modified to obtain a slice (a _sub-store_) `counterStore` from the root state, and we can define the reducer differently:
 
 ```typescript
 const counterStore: Store<number> = appStore.createSlice("counter");
