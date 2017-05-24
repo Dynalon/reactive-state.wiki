@@ -1,6 +1,3 @@
-Glossary
-====
-
 This page describe the terms commonly used when describing the Redux pattern, and what they mean in the context of Reactive-State. If you are already familiar with Redux, this page is a good first read to get to know the data structures used by Reactive-State for the objects that you already know. If you are completely new to the Redux pattern, this page might serve as a glossary that you can refer to when reading through the rest of the docs.
 
 - - - -

@@ -1,6 +1,3 @@
-Slicing the State
-====
-
 Motivation
 ----
 
