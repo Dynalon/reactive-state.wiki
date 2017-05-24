@@ -3,7 +3,8 @@ Welcome to the Reactive-State wiki!
 The documentation is subject to expand, here are the pages that already exist:
 
 * [Glossary](Glossary) - Good starting point if you already know Redux or need a reference of the terms used in the wiki
-* [Slicing the State](Slicing_the_State) - Description on slices which are the coolest feature of Reactive State
+* [Slicing the State](Slicing-the-State) - Description on slices which are the coolest feature of Reactive State
+* [Async operations and side effects](Async-operations-and-side-effects) - Why you don't need ActionCreators, Thunks or other middlewares to manage side effects with Reactive-State
 
 Missing topics:
 
