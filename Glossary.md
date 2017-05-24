@@ -1,8 +1,8 @@
-This page describe the terms commonly used when describing the Redux pattern, and what they mean in the context of Reactive-State. If you are already familiar with Redux, this page is a good first read to get to know the data structures used by Reactive-State for the objects that you already know. If you are completely new to the Redux pattern, this page might serve as a glossary that you can refer to when reading through the rest of the docs.
+This page describes the terms commonly used when describing the Redux pattern, and what they mean in the context of Reactive-State. If you are already familiar with Redux, this page is a good first read to get to know the data structures used by Reactive-State for the objects that you already know. If you are completely new to the Redux pattern, this page might serve as a glossary that you can refer to when reading through the rest of the docs.
 
 - - - -
 
-`State`: A plain object that represents the current state of an application. The state is subject to change overtime as the application state is modified i.e. through user interaction, http responses and other events.
+`State`: A plain object that represents the current state of an application. The state is subject to change over time as the application state is modified i.e. through user interaction, http responses and other events.
 
 Example:
 
@@ -23,7 +23,7 @@ const appState: AppState = {
 Example:
 
 ```typescript
-const appStore: Store<AppState> = Store.create(appState);
+const appStore: Store<AppState> = Store.create(initialState);
 ```
 
 - - - -
@@ -51,8 +51,9 @@ incrementAction.next(1);
 // dispatch an action to increment counter by 2
 incrementAction.next(2);
 ```
+- - - -
 
-`Slice`: An object instance of type `Store` that holds a smaller part of the object-tree in a `State` object. Slices are children of a parent Store, except for the global Store which has no parent. Since a Slice is always linked to its parent (and to that parent's parent etc.) any change in a Slice will also affect the State of its ancestors, and changes in an ancestor store _might_ affect all of its descendants (depending if the change is included in the object sub-tree of that Slice).
+`Slice`: An object instance of type `Store` that holds a smaller part of the object-tree in a `State` object. Slices are children of a parent Store, except for the global (root) Store which has no parent. Since a Slice is always linked to its parent (and to that parent's parent etc.) any change in a Slice will also affect the State of its ancestors, and changes in an ancestor store _might_ affect all of its descendants (depending if the change is included in the object sub-tree of that Slice).
 
 Example:
 ```typescript
@@ -60,5 +61,5 @@ const rootStore: Store<AppState> = Store.create(appState);
 const counterStore: Store<number> = rootStore.createSlice("counter");
 const todoStore: Store<string[]> = rootStore.createSlice("todos");
 ```
-
+Remember: As in Redux, Reactive-State uses a single store concept. All slices are linked and emit the same instances as in the root store. Slices thus represent a _view_ to a part of the root state.
 - - - -
