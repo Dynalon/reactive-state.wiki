@@ -1,6 +1,6 @@
 Various approaches exist to compute values automatically by deducing from the state (for example, the [MobX library](https://github.com/mobxjs/mobx)). As with [async operations](Async-operations-and-side-effects) we won't need an additional library in Reactive-State as RxJS provides us with everything needed to create computed values (observable values are the core of RxJS and already form the basis of Reactive-State).
 
-The following example shows different pattern on how to create computed values, that are auto-updated whenever the state changes.
+The following example shows a simple pattern on how to create computed values, that are auto-updated whenever the state changes.
 
 ```typescript
 interface Todo {
