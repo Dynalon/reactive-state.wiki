@@ -49,8 +49,8 @@ const todos = todoStore.select(s => s)
 
 // create an auto computed observables using RxJS basic operators
 
-const openTodos = todos.map(todos => todos.filter(t => t.done == false).length);
-const completedTodos = todos.map(todos => todos.filter(t => t.done == true).length);
+const openTodos: Observable<number> = todos.map(todos => todos.filter(t => t.done == false).length);
+const completedTodos: Observable<number> = todos.map(todos => todos.filter(t => t.done == true).length);
 
 // whenever the number of open and completed todos changes, log a message
 Observable.zip(openTodos, completedTodos)
