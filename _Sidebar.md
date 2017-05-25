@@ -5,5 +5,6 @@
 * [Store](Store)
 * [Slicing the State](Slicing-the-State)
 * [Async operations and side effects](Async-operations-and-side-effects)
+* [Computed values](Computed-values)
 
 
