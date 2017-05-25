@@ -42,3 +42,38 @@ getIpAddress.next();
 
 ```
 
+Alternative: Side effects dispatching Actions
+----
+
+Another pattern more commonly used (i.e by [ngrx-effects](https://github.com/ngrx/effects)) is to dispatch Actions that signal successfull or errornous execution of the async operation:
+
+```typescript
+const getIpAddressRequest = new Action<void>();
+const getIpAddressSuccess = new Action<string>();
+const getIpAddressFailed = new Action<Error>();
+
+getIpAddressRequest
+    .switchMap(() => fetch("http://ip.jsontest.com"))
+    .switchMap(response => response.json())
+    .map(dto => dto.ip)
+    .catch((err, caught) => {
+        // dispatch error action
+        getIpAddressFailed.next(err);
+
+        // make sure not to return an observable that completes as the subscription
+        // to the success action will then unsubscribe!
+        return Observable.never();
+    })
+    .subscribe(getIpAddressSuccess);
+
+const successReducer = (state, ip) => ({ ...state, state.myIpAddress: ip });
+const failedReducer = (state, ip) => ({ ...state, state.myIpAddress: "UNKNOWN" });
+
+const store: Store<AppState> = Store.create({ myIpAddress: "" });
+store.addReducer(getIpAddressSuccess, successReducer);
+store.addReducer(getIpAddressFailed, failedReducer);
+
+getIpAddressRequest.next();
+```
+
+While the alternatve approach works, the author of the library recommends always using  the first approach (community feedback on why/when one would pick the second pattern is welcomed, it is just included for completeness).

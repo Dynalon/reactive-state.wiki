@@ -63,3 +63,6 @@ const todoStore: Store<string[]> = rootStore.createSlice("todos");
 ```
 Remember: As in Redux, Reactive-State uses a single store concept. All slices are linked and emit the same instances as in the root store. Slices thus represent a _view_ to a part of the root state.
 - - - -
+
+`Plain objects`: An object in JavaScript is considered "plain" when it is of type `Object` and all properties are either plain objects or of primitive type (`boolean`, `number`, `string`,`null`, `undefined` (`void` in TypeScript)) or Arrays of those (with Arrays within Array allowed. The State and any Action payload should be plain objects, in order to be able to serialize and deserialize them (think of storing the State to storage, creating Action replay logs, sharing Actions over the network etc.).
+

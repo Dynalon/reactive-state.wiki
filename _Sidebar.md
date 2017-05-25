@@ -1,5 +1,8 @@
 * [Home](Home)
 * [Glossary](Glossary)
+* [Actions](Actions)
+* [Reducer](Reducer)
+* [Store](Store)
 * [Slicing the State](Slicing-the-State)
 * [Async operations and side effects](Async-operations-and-side-effects)
 
