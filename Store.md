@@ -1,0 +1,1 @@
+TBD. Look at the [examples](https://github.com/Dynalon/reactive-state/blob/master/src/example.ts) and the [unit tests](https://github.com/Dynalon/reactive-state/tree/master/test) in the meantime.
