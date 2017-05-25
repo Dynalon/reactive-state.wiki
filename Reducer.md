@@ -5,7 +5,6 @@ const incrementReducer: Reducer<number, void> = state => state + 1;
 const addReducer: Reducer<number, number> = (state, increment) => state + increment;
 
 const clearTodosReducer: Reducer<string[], void> = state => [];
-const
 ```
 
 Reducers must be _pure_ functions (for every input they produce the same output). Additionally, they must perform _immutable_ operations. This includes creating immutable copies of _all levels of nesting_ of any updated properties on the state. See the [Redux docs on nested updates](http://redux.js.org/docs/recipes/reducers/ImmutableUpdatePatterns.html#updating-nested-objects) fore more details.
