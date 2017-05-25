@@ -52,7 +52,7 @@ const todos = todoStore.select(s => s)
 const openTodos = todos.map(todos => todos.filter(t => t.done == false).length);
 const completedTodos = todos.map(todos => todos.filter(t => t.done == true).length);
 
-// whenever the number of open or completed todos changes, log a message
+// whenever the number of open and completed todos changes, log a message
 Observable.zip(openTodos, completedTodos)
     .subscribe(([open, completed]) => console.log(`I have ${open} open todos and ${completed} completed todos`));
 
