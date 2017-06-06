@@ -28,7 +28,7 @@ const uppercaseQuote: Observable<string> =
          // emits "THIS SENTENCE NO VERB"  
                             
 ```
-All of the above example just employ basic RxJS operators. It is important to note, that computed values (which are just observables) do not belong into the state (they are not plain object and not serializable) just as in the Redux philosophy. You would instead pass the computed Observables around (i.e. throug `import`ing them, supplying them as `props` in React` or providing them to the DI in Angular2.
+All of the above example just employ basic RxJS operators. It is important to note, that computed values (which are just observables) do not belong into the state (they are not plain object and not serializable) just as in the Redux philosophy. You would instead pass the computed Observables around (i.e. through `import`ing them, supplying them as `props` in React or providing them to the DI in Angular2.
 
 In a more complex example, we can use a customer id and map it to a REST response, and then to a business object.
 
