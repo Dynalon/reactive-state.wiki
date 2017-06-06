@@ -11,18 +11,21 @@ const store = Store.create({
     quoteOfTheDay: "This sentence no verb"
 });
 
-const sortedIntegers: Observable<number[]> = store.select(state => state.integers)
-                                                  .map(ints => ints.sort((a, b) => a - b))
-                                                  // emits [1, 2, 3, 4]
+const sortedIntegers: Observable<number[]> =
+    store.select(state => state.integers)
+         .map(ints => ints.sort((a, b) => a - b))
+         // emits [1, 2, 3, 4]
 
-const sumOfIntegers: Observable<number> = store.select(state => state.integers)
-                                               .switchMap(ints => Observable.from(ints)
-                                                                            .scan((acc, n) => acc + n, 0))
-                                                // emits 10
+const sumOfIntegers: Observable<number> =
+    store.select(state => state.integers)
+         .switchMap(ints => Observable.from(ints)
+                                      .scan((acc, n) => acc + n, 0))
+         // emits 10
 
-const uppercaseQuote: Observable<string> = store.select(state => state.quoteOfTheDay)
-                                                .map(quote => quote.toUpperCase())
-                                                // emits "THIS SENTENCE NO VERB"  
+const uppercaseQuote: Observable<string> =
+    store.select(state => state.quoteOfTheDay)
+         .map(quote => quote.toUpperCase())
+         // emits "THIS SENTENCE NO VERB"  
                             
 ```
 All of the above example just employ basic RxJS operators. It is important to note, that computed values (which are just observables) do not belong into the state (they are not plain object and not serializable) just as in the Redux philosophy. You would instead pass the computed Observables around (i.e. throug `import`ing them, supplying them as `props` in React` or providing them to the DI in Angular2.
@@ -35,11 +38,11 @@ const store = Store.create({
    /* ... */
 });
 
-const customerModel = store.select(state => state.activeCustomerId)
-                           .switchMap(id => fetch(`/customers/${id}`))
-                           .switchMap(response => response.json())
-                           .map(json => ({ firstName: json.firstName, lastName: json.lastName }))
-
+const customerModel = 
+    store.select(state => state.activeCustomerId)
+         .switchMap(id => fetch(`/customers/${id}`))
+         .switchMap(response => response.json())
+         .map(json => ({ firstName: json.firstName, lastName: json.lastName }))
 ``` 
 
 Note: As always the case with RxJS observables, we did not execute the selectors but only described their behaviour. Nothing will be executed and no computation will be performed unless you `.subscribe()` to the selector observables.
@@ -48,8 +51,16 @@ Memoized Selectors
 ----
 Several patterns in RxJS exist to create the "memoized selectors" known from Reselect. The most prominent one is the `ReplaySubject`, we could easily use it to cache our `customerModel` from the above example:
 
-```
+```typescript
 const customerModel: Observable<Customer> = /* ... see above */;
 
 const memoizedCustomerModel = new ReplaySubject(1); // passing 1 as the cache size
 customerModel.subscribe(memoizedCustomerModel); // we eagerly subscribe, i.e fetch the data whenever the state changes
+```
+
+Alternatively, we could use `publishReplay(1).refCount()` to achieve similar behaviour:
+
+```typescript
+const memoizedCustomerModel = customerModel.publishReplay(1).refCount()
+```
+Not that the above example using `publishReplay(1).refCount()` will not be eager, but lazy: Until a subscription arrives, no network request is made. When a subscription is added, all future subscribers will receive the same cached values until all subscriptions are disposed again. This is one of the most powerful patterns to load data from a server only when required to.
