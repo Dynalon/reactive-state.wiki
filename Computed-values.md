@@ -1,69 +1,55 @@
-Various approaches exist to compute values automatically by deducing from the state (for example, the [MobX library](https://github.com/mobxjs/mobx) or [Reselect](https://github.com/reactjs/reselect)). As with [async operations](Async-operations-and-side-effects) we won't need an additional library in Reactive-State as RxJS provides us with everything needed to create computed values (observable values are the core of RxJS and already form the basis of Reactive-State).
+Various approaches exist to compute values automatically by deducing from the state (for example, the [MobX library](https://github.com/mobxjs/mobx) or [Reselect](https://github.com/reactjs/reselect)). As with [async operations](Async-operations-and-side-effects) we won't need an additional library in Reactive-State as RxJS provides us with everything needed to create computed values or dynamic/memoized selectors (observable values are the core of RxJS and already form the basis of Reactive-State).
 
-The following example shows a simple pattern on how to create computed values, that are auto-updated whenever the state changes.
+Computed Values
+----
+
+Deducing values from RxJS Observables is the core functionality provied by RxJS. Combining it with a `.select()'ed state from Reactive-State, we can easily create new Observables that automatically deduce from the state, and update whenever the state updates:
 
 ```typescript
-interface Todo {
-    id: number;
-    title: string;
-    done: boolean;
-}
-
-interface TodoState {
-    todos: Todo[];
-}
-
-const store: Store<TodoState> = Store.create({
-    todos: [
-        {
-            id: 0,
-            title: "Walk the dog",
-            done: false
-        },
-        {
-            id: 1,
-            title: "Homework",
-            done: false
-        },
-        {
-            id: 2,
-            title: "Do laundry",
-            done: false
-        }
-    ]
+const store = Store.create({
+    integers: [2, 4, 1, 3],
+    quoteOfTheDay: "This sentence no verb"
 });
 
-const markTodoAsDone = new Action<number>();
-const markTodoAsDoneReducer: Reducer<Todo[], number> = (state, id) => {
-    let todo = state.filter(t => t.id === id)[0];
-    todo = { ...todo, done: true };
-    return [...state.filter(t => t.id !== id), todo];
-};
+const sortedIntegers: Observable<number[]> = store.select(state => state.integers)
+                                                  .map(ints => ints.sort((a, b) => a - b))
+                                                  // emits [1, 2, 3, 4]
 
-const todoStore = store.createSlice<Todo[]>("todos");
-todoStore.addReducer(markTodoAsDone, markTodoAsDoneReducer);
+const sumOfIntegers: Observable<number> = store.select(state => state.integers)
+                                               .switchMap(ints => Observable.from(ints)
+                                                                            .scan((acc, n) => acc + n, 0))
+                                                // emits 10
 
-const todos = todoStore.select(s => s)
-    // only update when the todo list has changed
-    .distinctUntilChanged();
+const uppercaseQuote: Observable<string> = store.select(state => state.quoteOfTheDay)
+                                                .map(quote => quote.toUpperCase())
+                                                // emits "THIS SENTENCE NO VERB"  
+                            
+```
+All of the above example just employ basic RxJS operators. It is important to note, that computed values (which are just observables) do not belong into the state (they are not plain object and not serializable) just as in the Redux philosophy. You would instead pass the computed Observables around (i.e. throug `import`ing them, supplying them as `props` in React` or providing them to the DI in Angular2.
 
-// create an auto computed observables using RxJS basic operators
+In a more complex example, we can use a customer id and map it to a REST response, and then to a business object.
 
-const openTodos: Observable<number> = todos.map(todos => todos.filter(t => t.done == false).length);
-const completedTodos: Observable<number> = todos.map(todos => todos.filter(t => t.done == true).length);
+```typescript
+const store = Store.create({
+   activeCustomerId: "1234",
+   /* ... */
+});
 
-// whenever the number of open and completed todos changes, log a message
-Observable.zip(openTodos, completedTodos)
-    .subscribe(([open, completed]) => console.log(`I have ${open} open todos and ${completed} completed todos`));
+const customerModel = store.select(state => state.activeCustomerId)
+                           .switchMap(id => fetch(`/customers/${id}`))
+                           .switchMap(response => response.json())
+                           .map(json => ({ firstName: json.firstName, lastName: json.lastName }))
 
-// output: I have 3 open todos and 0 completed todos
+``` 
 
-markTodoAsDone.next(0);
-// output: I have 2 open todos and 1 completed todos
-markTodoAsDone.next(1);
-// output: I have 1 open todos and 2 completed todos
-markTodoAsDone.next(2);
-// output: I have 0 open todos and 3 completed todos
+Note: As always the case with RxJS observables, we did not execute the selectors but only described their behaviour. Nothing will be executed and no computation will be performed unless you `.subscribe()` to the selector observables.
+
+Memoized Selectors
+----
+Several patterns in RxJS exist to create the "memoized selectors" known from Reselect. The most prominent one is the `ReplaySubject`, we could easily use it to cache our `customerModel` from the above example:
 
 ```
+const customerModel: Observable<Customer> = /* ... see above */;
 
+const memoizedCustomerModel = new ReplaySubject(1); // passing 1 as the cache size
+customerModel.subscribe(memoizedCustomerModel); // we eagerly subscribe, i.e fetch the data whenever the state changes
