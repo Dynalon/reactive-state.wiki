@@ -3,7 +3,7 @@ Various approaches exist to compute values automatically by deducing from the st
 Computed Values
 ----
 
-Deducing values from RxJS Observables is the core functionality provided by RxJS. Combining it with a `.select()'ed state from Reactive-State, we can easily create new Observables that automatically deduce from the state, and update whenever the state updates:
+Deducing values from RxJS Observables is the core functionality provided by RxJS. Combining it with a `.select()`ed state from Reactive-State, we can easily create new Observables that automatically deduce from the state, and update whenever the state updates:
 
 ```typescript
 const store = Store.create({
