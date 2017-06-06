@@ -56,7 +56,7 @@ incrementAction.next(2);
 
 Destroying
 ----
-When calling `.destroy()` on a store, all subscriptions to `.select()`ed properties are unsubscribed and the stores `.destroyed` property (of type Observable) is emitting and completes.
+When calling `.destroy()` on a store, all subscriptions to `.select()`ed properties are unsubscribed and the stores `.destroyed` property (of type Observable) is emitting and completes. This will also destroy all sub-slices created *from that slice* and thus unsubscribes all subscriptions on any created sub-slice!
 
 ```typescript
 const counterStore = rootStore.createSlice("counter");
