@@ -36,7 +36,7 @@ incrementAction.next(2);
 ```
 Creating slices
 ----
-Slices point to a specific sub graph of the root state and can be used to modularize your application and the reducers:
+Slices point to a specific sub graph of the root state and can be used to modularize your application and the reducers (see section [Slicing the state](Slicing-the-State) for more detailed information):
 
 ```typescript
 const counterStore: Store<number> = rootStore.createSlice("counter"); // not a magic string, invalid keys will result in compiler errors!
