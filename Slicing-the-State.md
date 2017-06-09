@@ -5,7 +5,7 @@ A powerful feature of Reactive-State is the ability to create store _slices_ tha
 
 Slices are used to divide your usually larger root state into smaller pieces that can then be used by individual and independent code parts or modules. They also help simplify your reducer logic, as immutable operations on any updated property (which requires updating all levels of nested properties up to the root state, see [the Redux docs](http://redux.js.org/docs/recipes/reducers/ImmutableUpdatePatterns.html#updating-nested-objects) for details!) are hard to grasp and often a source of mistakes for beginners.
 
-If you know Redux, you will probably have heard or reducer composition using the `createReducer` function. In Reactive-State the slices replace the need for reducer composition.
+If you know Redux, you will probably have heard or reducer composition using the `combineReducer` function. In Reactive-State the slices replace the need for reducer composition.
 
 ### Traditional approach without slices
 
