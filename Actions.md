@@ -1,6 +1,6 @@
 In Reactive-State, any Observable can be an Action. The items emitted by the Observable will be picked up by the reducer that is registered together with an action via the `.addReducer()` function on the store.
 
-There is a custom `Action` class exposed by Reactive-State that derives from the RxJS built-in `Subject` class. Actions thus implement the `Observable` as well as the `Observer` interface. Additionally, Actions in Reactive-State can have an optional  `name` assigned to them which should be a string constant. The name currently serves no purpose and is reserved for future usage (action replaying, logging, dev tools etc.).
+There is a custom `Action` class exposed by Reactive-State that derives from the RxJS built-in `Subject` class. Actions thus implement the `Observable` as well as the `Observer` interface. Additionally, Actions in Reactive-State can have an optional  `name` assigned to them which should be a string constant. The name is completely optional and only used for development and debugging (i.e. dev tools integration).
 
 Creating Actions
 ----
