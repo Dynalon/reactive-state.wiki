@@ -1,4 +1,4 @@
-The `Store` is the main class that holds our state. The state is a single, plain object graph that holds all of an applications state. Just as Redux has only a single store, with Reactive-State we only have a singe *root* store. Although we create store *slices* to point to subgraphs of the state, each slice is linked to the root store and must not be seen as a separate store (so we do not have a multi store approach as in Flux).
+The `Store` is the main class that holds our state. The state is a single, plain object graph that holds all of an applications state. Just as Redux has only a single store, with Reactive-State we only have a singe *root* store. Although we create store *slices* to point to subgraphs of the state, each slice is linked to the root store and must not be seen as a separate store (so we do not have a multi-store approach as in Flux).
 
 Creating the root store
 ----
@@ -14,13 +14,13 @@ const initialState = {
 
 const rootStore = Store.create(initialState);
 
-rootStore.select(state => state).subscribe(state => console.log("STATE CHANGED: ", state);
+rootStore.select(state => state).subscribe(state => console.log("STATE CHANGED: ", state));
 ```
 
 Adding Action/Reducer pairs
 ----
 ```typescript
-const incrementAction = new Action<number>();
+const incrementAction = new Action<number>("INCREMENT");
 const incrementReducer = (state, payload) => ({ ...state, counter: state.counter + payload });
 store.addReducer(incrementAction, incrementReducer);
 
@@ -67,3 +67,5 @@ subscription.add(() => console.log("subscription is unsubscribed!");
 counterStore.destroy();
 // console.log: subscription is unsubscribed!
 ```
+
+A nice way of using `destroy()` function is to call it in the clean/destroy handler of a component to get rid of all subscriptions made to this slice (`ngOnDestroy` in Angular or `componentWillUnmount` in React). That way you do not need to track every single subscription to that slice, as all subscriptions will automatically be unsubscribed.
