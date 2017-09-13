@@ -41,7 +41,7 @@ const incrementReducer: Reducer<AppState, number> = (state: AppState, payload: n
 ```
 
 - - - -
-`Action`: A data structure that represents some kind of event that will eventually trigger reducers. In Reactive-State, actions are usually Subjects, but can also be any Observable that emit a _payload_. Actions are _dispatched_ by emitting a value - for Subjects this will be the `.next()` function:
+`Action`: A data structure that represents some kind of event that will eventually trigger reducers. In Reactive-State, actions can be any Observable, but it is often usefull to use a `Subject` to emit a payload. Actions are _dispatched_ by emitting a value - for Subjects this will be the `.next()` function:
 
 ```typescript
 const incrementAction = new Subject<number>();
@@ -50,6 +50,13 @@ const incrementAction = new Subject<number>();
 incrementAction.next(1);
 // dispatch an action to increment counter by 2
 incrementAction.next(2);
+```
+
+There is also a custom `Action` class which is basically a `Subject`, but can be given a string name usefull for debugging and tracing:
+
+```typescript
+const incrementAction = new Action<number>("INCREMENT");
+incrementAction.next(1);
 ```
 - - - -
 
