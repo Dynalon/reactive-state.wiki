@@ -35,4 +35,5 @@ When using reactive-state, you still have to grasp the (excellent) redux concept
 When using reactive-state, RxJS will provide you with everything that is provided by these middlewares/libraries in the traditional redux world:
 
 * Selector libraries (reselect, mobX) - Instead you just `.select()` from your store and get and observable that can be mapped, filtered, transformed, joined etc. in the way you already know. Changes on the state will immediately be emitted to your observable.
+* Action creators: Actions are just Observables, you don't need to learn when and why to use action creators
 * Async middlewares (redux-thunk, redux-sage) - RxJS is async all the way down. All actions are just observables, and they are async by design. You can subscribe to dispatch of actions just by subscribing to the observable, and perform the same transformations mentioned above. There are no additional abstractions added by reactive-state, it is plain RxJS.
