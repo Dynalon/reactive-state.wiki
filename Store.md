@@ -30,7 +30,7 @@ store.select(state => state.counter).subscribe(counter => console.log("counter i
 incrementAction.next(1);
 // console.log: counter is 1
 
-incrementAction.next(2);
+incrementAction.next(1);
 // console.log: counter is 2
 
 ```
