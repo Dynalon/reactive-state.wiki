@@ -1,7 +1,7 @@
 Motivation
 ----
 
-A powerful feature of Reactive-State is the ability to create store _slices_ that point to a smaller part of the global state. A slice is itself of type `Store` (the same type as the global store but using a different generic type argument) and exposes the exact same interface as the global (root) Store.
+A powerful feature of reactive-state is the ability to create store _slices_ that point to a smaller part of the global state. A slice is itself of type `Store` (the same type as the global store but using a different generic type argument) and exposes the exact same interface as the global (root) Store.
 
 Slices are used to divide your usually larger root state into smaller pieces that can then be used by individual and independent code parts or modules. They also help simplify your reducer logic, as immutable operations on any updated property (which requires updating all levels of nested properties up to the root state, see [the Redux docs](http://redux.js.org/docs/recipes/reducers/ImmutableUpdatePatterns.html#updating-nested-objects) for details!) are hard to grasp and often a source of mistakes for beginners.
 
@@ -36,7 +36,7 @@ const incrementReducer: Reducer<AppState, number> = (state, payload) => {
 
 appStore.addReducer(incrementAction, incrementReducer);
 
-appStore.select(state => state).subscribe(state => console.log(state));
+appStore.watch().subscribe(state => console.log(state));
 
 // dispatch actions
 incrementAction.next(1);
@@ -77,8 +77,12 @@ const initialState = {
     }
 };
 const appStore = Store.create(initialState);
-const counterStore: Store<number> = appStore.createSlice("slice1").createSlice("slice2").createSlice("slice3");
+const counterStore = appStore
+    .createSlice("slice1")
+    .createSlice("slice2")
+    .createSlice("slice3");
 ```
+Note: Since we use strict typing and TypeScript has excellent type inference, the type of `counterStore` in the above example is `Store<{ counter: number }>`.
 
 Destroying a slice
 ----
@@ -93,7 +97,7 @@ interface AppState {
 
 // if we pass no argument to Store.create(), the empty object {} is used as initial state!
 const appStore: Store<AppState> = Store.create();
-appStore.select(state => state).subscribe(state => console.log(state.counter)); // output: undefined
+appStore.select().subscribe(state => console.log(state.counter)); // output: undefined
 
 // initialise the counter property on the root state with 0 and set it to null after destroying the slice
 let counterStore: Store<number> = appStore.createSlice("counter", 0, null); // output: 0
@@ -102,7 +106,7 @@ counterStore.destroy(); // output: null
 // If we want to remove the key "counter" completely from the state object, you can specifiy a
 // string constant "undefined" (= typeof undefined) as third argument:
 
-counterStore: Store<number> = appStore.createSlice("counter", 0, "undefined"); // output: 0
+counterStore = appStore.createSlice("counter", 0, "undefined"); // output: 0
 counterStore.destroy(); // output: undefined
 ```
 
@@ -112,7 +116,7 @@ More on the `.destroy()` function: When calling `.destroy()` on the state the fo
 
   * The root of the slice (in our example the counter property on the root state) is reset to the third argument (=cleanup state) given in the `.createSlice()` function when creating the slice store. If no argument is given as cleanup state, the state is left as it is at the time of destruction.
   * Any reducers added to this _slice_ instance (not to the root store and not to other slice store instances pointing to the same slice) will be unsubscribed (will not react to the registered actions anymore)
-  * All the Observables obtained through that slices `.select()` function will complete, which results in all subscriptions to those observables being unsubscribed.
+  * All the Observables obtained through that slices `.select()` or `.watch()` function will complete, which results in all subscriptions to those observables being unsubscribed.
 
 It is thus always advised you use `.destroy()` when you are done with the slice, as this performs all proper cleanups. If you don't call `.destroy()` you must track subscriptions create with the `.subscribe()` function yourself and unsubscribe them properly in order to avoid memory leaks (this is something common with RxJS).
 

@@ -1,4 +1,4 @@
-This page describes the terms commonly used when describing the Redux pattern, and what they mean in the context of Reactive-State. If you are already familiar with Redux, this page is a good first read to get to know the data structures used by Reactive-State for the objects that you already know. If you are completely new to the Redux pattern, this page might serve as a glossary that you can refer to when reading through the rest of the docs.
+This page describes the terms commonly used when describing the Redux pattern, and what they mean in the context of reactive-state. If you are already familiar with Redux, this page is a good first read to get to know the data structures used by reactive-state for the objects that you already know. If you are completely new to the Redux pattern, this page might serve as a glossary that you can refer to when reading through the rest of the docs.
 
 - - - -
 
@@ -41,7 +41,7 @@ const incrementReducer: Reducer<AppState, number> = (state: AppState, payload: n
 ```
 
 - - - -
-`Action`: A data structure that represents some kind of event that will eventually trigger reducers. In Reactive-State, actions can be any Observable, but it is often usefull to use a `Subject` to emit a payload. Actions are _dispatched_ by emitting a value - for Subjects this will be the `.next()` function:
+`Action`: A data structure that represents some kind of event that will eventually trigger reducers. In reactive-state, actions can be any Observable, but it is often usefull to use a `Subject` to emit a payload. Actions are _dispatched_ by emitting a value - for Subjects this will be the `.next()` function:
 
 ```typescript
 const incrementAction = new Subject<number>();
@@ -68,7 +68,7 @@ const rootStore: Store<AppState> = Store.create(appState);
 const counterStore: Store<number> = rootStore.createSlice("counter");
 const todoStore: Store<string[]> = rootStore.createSlice("todos");
 ```
-Remember: As in Redux, Reactive-State uses a single store concept. All slices are linked and emit the same instances as in the root store. Slices thus represent a _view_ to a part of the root state.
+Remember: As in Redux, reactive-state uses a single store concept. All slices are linked and emit the same instances as in the root store. Slices thus represent a _view_ to a part of the root state.
 - - - -
 
 `Plain objects`: An object in JavaScript is considered "plain" when it is of type `Object` and all properties are either plain objects or of primitive type (`boolean`, `number`, `string`,`null`, `undefined` (`void` in TypeScript)) or Arrays of those (with Arrays within Array allowed. The State and any Action payload should be plain objects, in order to be able to serialize and deserialize them (think of storing the State to storage, creating Action replay logs, sharing Actions over the network etc.).

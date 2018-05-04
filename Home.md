@@ -1,4 +1,4 @@
-Welcome to the Reactive-State wiki!
+Welcome to the reactive-state wiki!
 
 The documentation is subject to expand, here are the pages that already exist:
 
@@ -7,7 +7,7 @@ The documentation is subject to expand, here are the pages that already exist:
 * [Reducer](Reducer) - No more boilerplate or endless switch-statements
 * [Store](Store) - Reactive state management and subscribe to changes
 * [Slicing the State](Slicing-the-State) - Description on slices which are the coolest feature of Reactive State
-* [Async operations and side effects](Async-operations-and-side-effects) - Why you __don't__ need ActionCreators, Thunks or other middlewares to manage side effects with Reactive-State
+* [Async operations and side effects](Async-operations-and-side-effects) - Why you __don't__ need ActionCreators, Thunks or other middlewares to manage side effects with reactive-state
 * [Computed values and selectors](Computed-values) - Using RxJS default operators to create selectors; Use RxJS `.scan()`, `publishReplay()` or `ReplaySubject` to create powerful memoized selectors - no need for Reselect, MobX or other selector libraries.
 
 Missing topics:
