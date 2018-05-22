@@ -43,7 +43,7 @@ getIpAddress.next();
 
 ```
 
-In the above example, we passed an *Observable* (not an instance of the `Action` class!) to the .addReducer()` function. This is perfectly fine and encouraged in reactive-state. The Observable that we wired, is dependent on and action that we can trigger whenever we want, especially in an async way. When adding an Observable via `.addReducer()`, you can manually specify a string constant to name this "pseudo-action". Naming is optional, but usefull for logging and debugging, especially when using the dev tools:
+In the above example, we passed an *Observable* (not an instance of the `Action` class!) to the `.addReducer()` function. This is perfectly fine and encouraged in reactive-state. The Observable that we wired, is dependent on and action that we can trigger whenever we want, especially in an async way. When adding an Observable via `.addReducer()`, you can manually specify a string constant to name this "pseudo-action". Naming is optional, but useful for logging and debugging, especially when using the dev tools:
 
 ```typescript
 store.addReducer(getIpAddressEffect, ipAddressReducer, "IP_ADDRESS_RECEIVED");
