@@ -3,7 +3,7 @@ Various approaches exist to compute values automatically by deducing from the st
 
 .select() and .watch()
 ----
-On a reactive-state `Store` instance, there are two basic methods to obtain the state and subscribe to state changes: `.select()` and `watch()`, which are very similar. Both will return an observable that emits upon state changes. Both cache the lat emitted state, and will imediately emit the last cache value when subscribed (along with any other future changes until the subscription in unsubscribed). And both take an optional `selectorFunction` (default if none provided: identity function) that can be used to only obtain a subset from the state:
+On a reactive-state `Store` instance, there are two basic methods to obtain the state and subscribe to state changes: `.select()` and `watch()`, which are very similar. Both will return an observable that emits upon state changes. Both cache the last emitted state, and will imediately emit the last cache value when subscribed (along with any other future changes until the subscription in unsubscribed). And both take an optional `selectorFunction` (default if none provided: identity function) that can be used to only obtain a subset from the state:
 
 ```typescript
 const store = Store.create({
