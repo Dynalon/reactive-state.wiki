@@ -66,7 +66,7 @@ uppercaseQuote.subscribe(quote => console.log(quote));
 // console.log: "THIS SENTENCE NO VERB"
 
 ```
-All of the above example just employ basic RxJS operators. It is important to note, that computed values (which are just observables) should not go into the state (they are not plain objects and not serializable!) just as in the Redux philosophy. You would instead pass the computed Observables around (i.e. as function arguments, or by `expot/import`ing them).
+All of the above example just employ basic RxJS operators. It is important to note, that computed values (which are just observables) should not go into the state (they are not plain objects and not serializable!) just as in the Redux philosophy. You would instead pass the computed Observables around (i.e. as function arguments, or by `export/import`ing them).
 
 In a more complex example, we can use a customer id and map it to a REST response, and then to a business object:
 
