@@ -96,9 +96,9 @@ const memoizedCustomerModel = new ReplaySubject(1); // passing 1 as the cache si
 customerModel.subscribe(memoizedCustomerModel); // we eagerly subscribe, i.e fetch the data whenever the state changes
 ```
 
-Alternatively, we could use `publishReplay(1).refCount()` to achieve similar (but not same!) behaviour:
+Alternatively, we could use `publishReplay(1)`and `refCount()` to achieve similar (but not same!) behaviour:
 
 ```typescript
-const memoizedCustomerModel = customerModel.publishReplay(1).refCount()
+const memoizedCustomerModel = customerModel.pipe(publishReplay(1), refCount())
 ```
 Note that the above example using `publishReplay(1).refCount()` will not be eager, but lazy: Until a subscription arrives, no network request is made. When a subscription is added, all future subscribers will receive the same cached values until all subscriptions are disposed again. This is one of the most powerful patterns to load data from a server only when required to.
