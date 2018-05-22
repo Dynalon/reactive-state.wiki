@@ -12,7 +12,7 @@ const incrementAction = new Action<void>();
 const namedAction = new Action<number>("INCREMENT");
 const subjectAction = new Subject<number>();
 const customAction = new Observable<P>(observer => { /* ... */});
-const timerAction = Observable.interval(1000);
+const timerAction = interval(1000);
 ```
 
 Dispatching actions
