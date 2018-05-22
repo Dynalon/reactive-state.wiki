@@ -1,4 +1,4 @@
-Various approaches exist to compute values automatically by deducing from the state (for example, the [MobX library](https://github.com/mobxjs/mobx) or [Reselect](https://github.com/reactjs/reselect)). As with [async operations](Async-operations-and-side-effects) we won't need an additional library in reactive-state as RxJS provides us with everything needed to create computed values or dynamic/memoized selectors (observable values are the core of RxJS and already form the basis of reactive-state).
+Various approaches exist to compute values automatically by deducing from the state (for example, the [MobX library](https://github.com/mobxjs/mobx) or [Reselect](https://github.com/reactjs/reselect)). As with [async operations](Async-operations-and-side-effects) we won't need an additional library in reactive-state. RxJS provides us with everything needed to create computed values or dynamic/memoized selectors (observable values are the core of RxJS and already form the basis of reactive-state).
 
 
 .select() and .watch()
