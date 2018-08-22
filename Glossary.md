@@ -52,12 +52,6 @@ incrementAction.next(1);
 incrementAction.next(2);
 ```
 
-There is also a custom `Action` class which is basically a `Subject`, but can be given a string name usefull for debugging and tracing:
-
-```typescript
-const incrementAction = new Action<number>("INCREMENT");
-incrementAction.next(1);
-```
 - - - -
 
 `Slice`: An object instance of type `Store` that holds a smaller part of the object-tree in a `State` object. Slices are children of a parent Store, except for the global (root) Store which has no parent. Since a Slice is always linked to its parent (and to that parent's parent etc.) any change in a Slice will also affect the State of its ancestors, and changes in an ancestor store _might_ affect all of its descendants (depending if the change is included in the object sub-tree of that Slice).
