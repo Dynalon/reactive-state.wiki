@@ -23,9 +23,10 @@ Adding Action/Reducer pairs
 In order for a reducer to become active (read: produce a new state), we have to wire the reducer together with an action (that provides the payload data for the state update):
 
 ```typescript
-const incrementAction = new Action<number>("INCREMENT");
+const incrementAction = new Subject<number>();
 const incrementReducer = (state, payload) => ({ ...state, counter: state.counter + payload });
-store.addReducer(incrementAction, incrementReducer);
+// string identifier is optional and only used for debugging/devtool
+store.addReducer(incrementAction, incrementReducer, "INCREMENT");
 
 store.select(state => state.counter).subscribe(counter => console.log("counter is: ", counter));
 // (any subscription will fire immediately with the the last emitted state)
@@ -45,8 +46,9 @@ Slices point to a specific subgraph of the root state and can be used to modular
 ```typescript
 const counterStore: Store<number> = rootStore.createSlice("counter"); // not a magic string, invalid keys will result in compiler errors!
 
-const incrementAction = new Action<number>();
+const incrementAction = new Subject<number>();
 const incrementReducer: Reducer<number, number> = (state, payload) => state + payload;
+counterStore.addReducer(incrementAction, incrementReducer);
 
 counterStore.watch().subscribe(counter => console.log("counter is ", counter);
 // console.log: counter is 0
@@ -75,3 +77,8 @@ incrementAction.next(1); // has no effect anymore, reducer is not fired
 ```
 
 A nice way of using `destroy()` function is to call it in the clean/destroy handler of a component to get rid of all subscriptions made to this slice (`ngOnDestroy` in Angular or `componentWillUnmount` in React). That way you do not need to track every single subscription to that slice, as all subscriptions will automatically be unsubscribed.
+
+Cloning
+----
+
+A clone is a copy of the store instance created via `.clone()` (still sharing the original state and registered reducers!). It is basically identical to a slice created via `.createSlice()`, but has the same state type as the store it was cloned from. This is mainly useful to terminate all subscriptions created via `.select()/.watch()`, (i.e. unsubscribe) automatically when the clone is destroyed via `.destroy()`.
