@@ -10,7 +10,7 @@ If you know Redux, you will probably have heard or reducer composition using the
 ### Traditional approach without slices
 
 ```typescript
-import { Store, Reducer, Action } from "reactive-state";
+import { Store, Reducer } from "reactive-state";
 
 // Define a type of our global (root) state
 interface AppState {
@@ -25,7 +25,7 @@ const initialState: AppState = {
 const appStore = Store.create(initialState);
 
 // create an action
-const incrementAction = new Action<number>();
+const incrementAction = new Subject<number>();
 
 // define our reducer - note how we return a new object instance instead of modifying the existing
 // state instance (that is an immutable operation)
