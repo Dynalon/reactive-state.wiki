@@ -29,13 +29,13 @@ Reasoning: `.watch()` performs a shallow-equal check on the return value of your
 
 ### Be careful when subscribing Actions/Subjects
 
-Often times, you will want to forward values from one observable to an Action, using `.subscribe(action)`. It is perfectly fine in RxJS to pass an `Observer` to  `.subscribe()`.
+Often times, you will want to forward values from one observable to a Subject, using `.subscribe(subject)`. It is perfectly fine in RxJS to pass an `Observer` to  `.subscribe()`.
 
-**But beware:** Passing an Observer to `.subscribe()` will also forward the `complete` and `error` event! If you observable completes, the action will also complete. And after completion, the action cannot ever emit a value again!
+**But beware:** Passing an Observer to `.subscribe()` will also forward the `complete` and `error` event! If your observable completes, the Subject will also complete. And after completion, the Subject cannot ever emit a value again!
 
 **Don't** (or only do when knowing whats going on)
 ```typescript
-const action = new Action();
+const action = new Subject();
 interval(100).pipe(
     take(10),
     map(n => n * 2)
