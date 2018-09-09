@@ -27,7 +27,7 @@ Reasoning: `.watch()` performs a shallow-equal check on the return value of your
 
 - - - -
 
-### Be careful when subscribing Actions/Subjects
+### Be careful when subscribing Subjects/Observers
 
 Often times, you will want to forward values from one observable to a Subject, using `.subscribe(subject)`. It is perfectly fine in RxJS to pass an `Observer` to  `.subscribe()`.
 
@@ -44,7 +44,7 @@ interval(100).pipe(
 
 **Do:**
 ```typescript
-const action = new Action();
+const action = new Subject();
 interval(100).pipe(
     take(10),
     map(n => n * 2)
