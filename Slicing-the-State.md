@@ -118,7 +118,7 @@ More on the `.destroy()` function: When calling `.destroy()` on the state the fo
   * Any reducers added to this _slice_ instance (not to the root store and not to other slice store instances pointing to the same slice) will be unsubscribed (will not react to the registered actions anymore)
   * All the Observables obtained through that slices `.select()` or `.watch()` function will complete, which results in all subscriptions to those observables being unsubscribed.
 
-It is thus always advised you use `.destroy()` when you are done with the slice, as this performs all proper cleanups. If you don't call `.destroy()` you must track subscriptions create with the `.subscribe()` function yourself and unsubscribe them properly in order to avoid memory leaks (this is something common with RxJS).
+It is thus always advised you use `.destroy()` when you are done with the slice, as this performs all proper cleanups. If you don't call `.destroy()` you must track subscriptions created with the `.subscribe()` function yourself and unsubscribe them properly in order to avoid memory leaks (this is something common with RxJS).
 
 - - - -
 
