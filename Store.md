@@ -76,7 +76,7 @@ counterStore.destroy();
 incrementAction.next(1); // has no effect anymore, reducer is not fired
 ```
 
-A nice way of using `destroy()` function is to call it in the clean/destroy handler of a component to get rid of all subscriptions made to this slice (`ngOnDestroy` in Angular or `componentWillUnmount` or the `return` statement of the `useEffect` hook in React). That way you do not need to track every single subscription to that slice, as all subscriptions will automatically be unsubscribed.
+A nice way of using `destroy()` function is to call it in the clean/destroy handler of a component to get rid of all subscriptions made to this slice (`ngOnDestroy` in Angular and `componentWillUnmount` or the `return` statement of the `useEffect` hook in React). That way you do not need to track every single subscription to that slice, as all subscriptions will automatically be unsubscribed.
 
 Cloning
 ----
