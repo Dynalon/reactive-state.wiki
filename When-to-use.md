@@ -21,7 +21,7 @@ Use reactive-state if:
 * You understand what RxJS can do for you to make your async live easier
 * You prefer Observables over Promises and async/await API in your day-to-day code
 * You want to scale your application by building a loosely coupled and event-based architecture, designed however you want, with no constraints and strings attached.
-* Make full use of the the cloud and async nature of serverless architectures such as AWS, GCP and the internet as a whole.
+* Make full use of the the cloud and async nature of serverless architectures such as AWS, GCP (including Firebase) and the internet as a whole.
 
 Don't use it if:
 
