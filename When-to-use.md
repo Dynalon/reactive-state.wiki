@@ -26,7 +26,7 @@ Use reactive-state if:
 Don't use it if:
 
 * You have no Idea what RxJS is and don't want to learn it
-* You are happy with your existing react/redux/redux-thung/reselect stack
+* You are happy with your existing react/redux/redux-thunk/reselect stack
 * You use RxJS only on occasion
 
 Why reactive-state obsoletes many middlewares
