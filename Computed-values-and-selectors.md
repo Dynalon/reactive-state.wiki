@@ -68,7 +68,10 @@ uppercaseQuote.subscribe(quote => console.log(quote));
 ```
 All of the above example just employ basic RxJS operators. It is important to note, that computed values (which are just observables) should not go into the state (they are not plain objects and not serializable!) just as in the Redux philosophy. You would instead pass the computed Observables around (i.e. as function arguments, or by `export/import`ing them).
 
-In a more complex example, we can use a customer id and map it to a REST response, and then to a business object:
+Caching network responses
+----
+
+We can use a customer id from the store, and map it to a REST response upon change:
 
 ```typescript
 const store = Store.create({
@@ -87,7 +90,7 @@ Note: As always the case with RxJS observables, we did not execute the selectors
 
 Memoized Selectors
 ----
-Several patterns in RxJS exist to create the "memoized selectors" known from Reselect. The most prominent one is the `ReplaySubject`, we could easily use it to cache our `customerModel` from the above example:
+Several patterns in RxJS exist to create the *memoized selectors* known from libraries like i.e. Reselect. The most prominent one is `ReplaySubject`. We could easily use it to cache our `customerModel` from the above example:
 
 ```typescript
 const customerModel: Observable<Customer> = /* ... see above */;
